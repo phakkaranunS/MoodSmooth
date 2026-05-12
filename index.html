@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOOD SMOOTH | Healthy Fruit Smoothie</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Kanit',sans-serif;
+      background:#fffdf8;
+      color:#333;
+      line-height:1.6;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    img{
+      width:100%;
+      display:block;
+      border-radius:20px;
+    }
+
+    /* NAVBAR */
+    nav{
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      background:rgba(255,255,255,0.9);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .logo{
+      font-size:1.7rem;
+      font-weight:700;
+      color:#ff7f50;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:24px;
+      font-weight:500;
+    }
+
+    .nav-links a:hover{
+      color:#ff7f50;
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:120px 8% 60px;
+      gap:50px;
+      background:linear-gradient(to right,#fff8f2,#fff);
+    }
+
+    .hero-text{
+      flex:1;
+    }
+
+    .hero-text h1{
+      font-size:4rem;
+      line-height:1.1;
+      color:#ff7f50;
+      margin-bottom:20px;
+    }
+
+    .hero-text p{
+      font-size:1.2rem;
+      margin-bottom:30px;
+      color:#555;
+      max-width:550px;
+    }
+
+    .btn{
+      display:inline-block;
+      background:#ff7f50;
+      color:white;
+      padding:14px 30px;
+      border-radius:50px;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#ff956d;
+      transform:translateY(-2px);
+    }
+
+    .hero-image{
+      flex:1;
+    }
+
+    /* SECTION */
+    section{
+      padding:90px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .section-title h2{
+      font-size:2.5rem;
+      color:#ff7f50;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#666;
+    }
+
+    /* MENU */
+    .menu-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
+
+    .menu-card{
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .menu-card:hover{
+      transform:translateY(-5px);
+    }
+
+    .menu-content{
+      padding:20px;
+    }
+
+    .menu-content h3{
+      margin-bottom:10px;
+      color:#333;
+    }
+
+    .price{
+      color:#ff7f50;
+      font-weight:700;
+      margin-top:10px;
+    }
+
+    /* ABOUT */
+    .about{
+      background:#fff4ec;
+      border-radius:30px;
+      text-align:center;
+      padding:60px;
+    }
+
+    .about p{
+      max-width:800px;
+      margin:auto;
+      color:#555;
+      font-size:1.1rem;
+    }
+
+    /* AI SECTION */
+    .ai-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+      margin-top:40px;
+    }
+
+    .ai-card{
+      background:white;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .ai-card h3{
+      margin-bottom:15px;
+      color:#ff7f50;
+    }
+
+    /* HOURS */
+    .info-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .info-box{
+      background:white;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .info-box h3{
+      margin-bottom:15px;
+      color:#ff7f50;
+    }
+
+    /* FOOTER */
+    footer{
+      background:#ff7f50;
+      color:white;
+      text-align:center;
+      padding:30px 20px;
+      margin-top:50px;
+    }
+
+    .socials{
+      margin-top:10px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .socials a:hover{
+      text-decoration:underline;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+
+      .hero{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:3rem;
+      }
+
+      .hero-text p{
+        margin:auto auto 30px;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:10px;
+      }
+
+      .nav-links{
+        gap:15px;
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+    }
+
+    @media(max-width:500px){
+
+      .hero-text h1{
+        font-size:2.3rem;
+      }
+
+      .section-title h2{
+        font-size:2rem;
+      }
+
+      .about{
+        padding:40px 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">MOOD SMOOTH</div>
+
+    <div class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#ai">AI Concept</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="hero-text">
+      <h1>Fresh Smoothie<br>Fresh Mood 🍓</h1>
+
+      <p>
+        เติมความสดชื่นให้ทุกวันกับสมูทตี้ผลไม้เพื่อสุขภาพ
+        สด อร่อย สีสันสดใส และดีต่อใจในแก้วเดียว
+      </p>
+
+      <a href="#menu" class="btn">ดูเมนู</a>
+    </div>
+
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?q=80&w=1200&auto=format&fit=crop" alt="Smoothie">
+    </div>
+
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+
+    <div class="section-title">
+      <h2>Popular Menu</h2>
+      <p>เมนูยอดฮิตของร้าน MOOD SMOOTH</p>
+    </div>
+
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc?q=80&w=1200&auto=format&fit=crop" alt="">
+        <div class="menu-content">
+          <h3>Happy Berry</h3>
+          <p>สมูทตี้เบอร์รี่รวม สดชื่น เปรี้ยวหวานกำลังดี</p>
+          <div class="price">79 บาท</div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=1200&auto=format&fit=crop" alt="">
+        <div class="menu-content">
+          <h3>Sunny Mango</h3>
+          <p>มะม่วงปั่นเนื้อเนียน หอมหวานจากผลไม้สด</p>
+          <div class="price">85 บาท</div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1497534446932-c925b458314e?q=80&w=1200&auto=format&fit=crop" alt="">
+        <div class="menu-content">
+          <h3>Green Detox</h3>
+          <p>ผักผลไม้สีเขียวเพื่อสุขภาพและความสดชื่น</p>
+          <div class="price">89 บาท</div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1577805947697-89e18249d767?q=80&w=1200&auto=format&fit=crop" alt="">
+        <div class="menu-content">
+          <h3>Banana Bliss</h3>
+          <p>กล้วยหอมผสมนมสด ให้พลังงานเต็มแก้ว</p>
+          <div class="price">75 บาท</div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+
+    <div class="about">
+
+      <div class="section-title">
+        <h2>About Us</h2>
+      </div>
+
+      <p>
+        MOOD SMOOTH คือร้านสมูทตี้ผลไม้สไตล์มินิมอลที่เน้นความสดใหม่
+        รสชาติอร่อย และดีต่อสุขภาพ เราออกแบบร้านให้มีบรรยากาศอบอุ่น
+        สดใส เหมาะกับการพักผ่อน ถ่ายรูป และใช้เวลาร่วมกับเพื่อนๆ
+        พร้อมนำ Generative AI มาช่วยในการตลาด การสร้างคอนเทนต์
+        และการวางแผนธุรกิจให้ทันสมัยมากยิ่งขึ้น
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- AI SECTION -->
+  <section id="ai">
+
+    <div class="section-title">
+      <h2>AI for Business</h2>
+      <p>การนำ Generative AI มาใช้ในธุรกิจ MOOD SMOOTH</p>
+    </div>
+
+    <div class="ai-grid">
+
+      <div class="ai-card">
+        <h3>AI Marketing</h3>
+        <p>
+          ใช้ AI ช่วยคิด Caption, Hashtag,
+          โปรโมชั่น และคอนเทนต์สำหรับ Social Media
+        </p>
+      </div>
+
+      <div class="ai-card">
+        <h3>AI Design</h3>
+        <p>
+          ใช้ Canva AI และ Gemini ช่วยออกแบบโลโก้
+          ภาพโฆษณา และ Mood & Tone ของแบรนด์
+        </p>
+      </div>
+
+      <div class="ai-card">
+        <h3>AI Analytics</h3>
+        <p>
+          ใช้ AI วิเคราะห์พฤติกรรมลูกค้า
+          และช่วยวางแผนเมนูและโปรโมชั่น
+        </p>
+      </div>
+
+      <div class="ai-card">
+        <h3>Business Planning</h3>
+        <p>
+          ช่วยคำนวณต้นทุนเบื้องต้น
+          และวิเคราะห์แนวทางการเติบโตของธุรกิจ
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+
+    <div class="section-title">
+      <h2>Hours & Location</h2>
+      <p>เปิดทุกวัน พร้อมเสิร์ฟความสดชื่น</p>
+    </div>
+
+    <div class="info-container">
+
+      <div class="info-box">
+        <h3>Opening Hours</h3>
+        <p>Monday - Friday : 08:00 - 20:00</p>
+        <p>Saturday - Sunday : 09:00 - 21:00</p>
+      </div>
+
+      <div class="info-box">
+        <h3>Location</h3>
+        <p>
+          ใกล้มหาวิทยาลัยและแหล่งชุมชน<br>
+          กรุงเทพฯ ประเทศไทย
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <h2>MOOD SMOOTH</h2>
+    <p>Fresh • Healthy • Minimal</p>
+
+    <div class="socials">
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">LINE Official</a>
+    </div>
+
+    <p style="margin-top:20px; font-size:0.9rem;">
+      © 2026 MOOD SMOOTH. All Rights Reserved.
+    </p>
+
+  </footer>
+
+</body>
+</html>
